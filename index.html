@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #f3e5f5, #e1bee7, #e8eaf6);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-family: 'Times New Roman', cursive;
+      font-size: 4.5rem;
+      background: linear-gradient(45deg, #150887, #767fcd, #ce93d8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      animation: fadeIn 1.5s ease-in-out, glow 2s infinite alternate;
+      text-shadow: 0 0 15px rgba(41, 28, 189, 0.4);
+      letter-spacing: 1px;
+      transition: transform 0.3s ease;
+    }
+
+    h1:hover { transform: scale(1.02); }
+
+    /* FOTO ATAS */
+    .top-photo {
+      max-width: 320px;
+      margin: 20px auto;
+      border: 8px solid #ce93d8;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(171, 71, 188, 0.2);
+      overflow: hidden;
+      background: white;
+    }
+
+    .top-photo img {
+      width: 100%;
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* Caption umum */
+    .caption {
+      padding: 8px;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #6a1b9a;
+      background: #f8eaf6;
+      border-top: 1px solid #e1bee7;
+    }
+
+    /* === SLIDESHOW FOTO === */
+    .slideshow {
+      max-width: 320px;
+      position: relative;
+      margin: 20px auto;
+      border: 8px solid #ce93d8;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(171, 71, 188, 0.2);
+      overflow: hidden;
+      background: white;
+    }
+
+    .slideshow img { width: 100%; border-radius: 12px 12px 0 0; }
+    .slides { display: none; }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 40%;
+      padding: 10px;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      transition: 0.3s;
+      user-select: none;
+      background: rgba(171,71,188,0.4);
+      border-radius: 3px;
+    }
+
+    .next { right: 0; }
+    .prev { left: 0; }
+    .prev:hover, .next:hover { background-color: rgba(171,71,188,0.8); }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #ddd;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.6s ease;
+    }
+
+    .active, .dot:hover { background-color: #ab47bc; }
+    .fade { animation: fade 1s; }
+    @keyframes fade { from {opacity: 0.4} to {opacity: 1} }
+
+    /* Kartu pesan */
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 35px rgba(171, 71, 188, 0.25);
+      text-align: left;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .card::before {
+      content: "💜";
+      position: absolute;
+      font-size: 45px;
+      top: -30px;
+      left: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .message {
+      font-size: 1rem;
+      color: #4a148c;
+      white-space: pre-line;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .cake {
+      margin-top: 20px;
+      font-size: 100px;
+      animation: bounce 1.5s infinite, wiggle 2s infinite alternate;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 1rem;
+      background: linear-gradient(to right, #ab47bc, #ce93d8);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(171, 71, 188, 0.3);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #9c27b0, #ba68c8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(171, 71, 188, 0.4);
+    }
+
+    footer { margin-top: 40px; color: #9575cd; font-size: 0.9rem; font-weight: 300; }
+
+    @keyframes bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)} }
+    @keyframes wiggle { 0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)} }
+    @keyframes fadeIn { 0%{opacity:0;transform:translateY(-30px)}100%{opacity:1;transform:translateY(0)} }
+    @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)} }
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #9c27b0,0 0 20px #ab47bc,0 0 30px #ce93d8; }
+      50% { text-shadow: 0 0 20px #ab47bc,0 0 30px #ce93d8,0 0 40px #ab47bc; }
+      100% { text-shadow: 0 0 10px #9c27b0,0 0 20px #ab47bc,0 0 30px #ce93d8; }
+    }
+  </style>
+</head>
+<body>
+  <h1> cieee kamuuu ultahhh ya? </h1>
+
+   <!-- Foto Statis Atas -->
+  <div class="top-photo">
+    <img src="tsy4.jpg" alt="Foto Atas">
+    <div class="caption">✨ Foto pertama setelah km mau nolongin aku HAHAH KMPRET ✨</div>
+  </div>
+
+  <!-- Slideshow Foto -->
+  <div class="slideshow">
+    <div class="slides fade">
+      <img src="tsy1.jpg" alt="Birthday Photo 1">
+      <div class="caption">Waktu kita mau nugas tapi dikasih cobaan dgn hari yg PANAS </div>
+    </div>
+    <div class="slides fade">
+      <img src="tsy2.jpg" alt="Birthday Photo 2">
+      <div class="caption">Ngerjain tugas waktu H-1 km ultah hahaa </div>
+    </div>
+    <div class="slides fade">
+      <img src="tsy3.jpg" alt="Birthday Photo 3">
+      <div class="caption">Ini waktu kita mau ke...</div>
+    </div>
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+  <br>
+  <div style="text-align:center">
+    <span class="dot" onclick="currentSlide(1)"></span> 
+    <span class="dot" onclick="currentSlide(2)"></span> 
+    <span class="dot" onclick="currentSlide(3)"></span> 
+  </div>
+
+  <!-- Pesan Ulang Tahun -->
+  <div class="card">
+    <p class="message">
+      Pertama tamaa i wanna sayy...
+      aku tuu kadang masih suka mikir bgtt, kalo aja bukan krn hari itu… aku kd bakal nyangka banar kita bisa sedeket ini sekarang. soalny kekk dulu aja interaksi langsung kita tuu jarang bnar kan, likee a cuma sekedar tahu aja. tpi sekarang? wkwk malah jadi sering bareng kemana".
+
+      trus juga mau ngerjain tugas bareng, healing bareng, bahkan hal-hal yang sebenernya ga jelas pun, km selalu mau nemenin aku. kekk gaa pernah ada kata "ga bisa" dari km buat nemenin aku. enn jujur aja aku tuu benerbener ngerasa dihargain banget punya temen kek km apalgi setelah dikecewain behabis ea.
+
+      terus jg makasii ya syaa, udah selalu siap sedia 24/7 buat aku, eaaa 😆. i know  kadang sifat aku ada aja kelakuannya, entah random, ngeselin, atau ribet. Tapi km masih sabar, masih mau ada, dan ga ninggalin wkwkk. ituu likeee aaa sesuatu banget sih buat aku aww.
+
+      i wishh kita bisa terus saling support gini sampai lulus nanti, bahkan kalo bisa selamanya yeah. jgn sampe deh nama km masuk ke list "temen yang udah habis masanya" ga mau bgt deh aku byee. apalagiii ntar kalo udah lulus pasti kita sibuk masing", mybee bisa ga satu kota lagi, dan km kan jg anak rantauan huhuhu. kek kebayang aja udah sedih duluan. (SUMPAH INI GENGSI BNR YA TUHAN TAPI GAPAPA DEH DEMI KM KU TURUNIN GENGSI BENTAR)
+
+      but aku percaya, jarak sama waktu gaa bakal ngubah apa" selama kita sama" mau jaga seperti orang yang jagain api biar ga padamm. jadiii yaa, i wishh kita tetep bisa bareng", minimal tetep sering kabar" an kali yaa, kan ga enak klo uda nyaman terus tiba" asing kek WADUHHH
+
+      teruss jgg aku cuma mau bilang: sehat terus ya syaaa, semoga semua urusan kmm dipermudah, rezekinya dilancarkan, dan km selalu nemuin hal" yang bikin km bahagia. im so lucky to have u eaaa, dan semoga kita bisa terus ada buat satu sama lain, smpeee kapan pun itu
+
+      oo yaa yang terakhir, sorry yaa kalo aku baru ngucapin malem" ginii karena emg niatku sii dari kemaren kemaren wkwkwkwkkkw jan marah yeaahh
+
+      sekaliii lagiii Happy birthday yaa! May you have the biggest smile plastered today! 🤍🤍🤍 💜
+    </p>
+  </div>
+
+  <div class="cake">🎂</div>
+
+  <audio id="music" loop>
+    <source src="lagu-ulang-tahun.m4a" type="audio/mp4" />
+    Browser kamu tidak mendukung audio!
+  </audio>
+
+  <button onclick="toggleMusic()">🔊 Toggle Music</button>
+  <footer> darii Cici untuk tasyaaa rosalindaa wek wek wek wekk 💌</footer>
+
+  <!-- Script slideshow -->
+  <script>
+    const music = document.getElementById("music");
+    function toggleMusic() {
+      if (music.paused) music.play(); else music.pause();
+    }
+
+    let slideIndex = 0;
+    showSlides();
+    function plusSlides(n) { slideIndex += n-1; showSlides(); }
+    function currentSlide(n) { slideIndex = n-1; showSlides(); }
+    function showSlides() {
+      let slides = document.getElementsByClassName("slides");
+      let dots = document.getElementsByClassName("dot");
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";  
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      setTimeout(showSlides, 4000); // ganti tiap 4 detik
+    }
+  </script>
+</body>
+</html>
